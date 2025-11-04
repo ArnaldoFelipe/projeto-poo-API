@@ -51,6 +51,10 @@ class DespesaService:
 
         return despesa
     
+    def buscar_todas_as_despesas(self) -> list[DespesaDB]:
+        return self.repository.buscar_todas_as_despesas()
+        
+    
     def atualizar_despesa(self, id: int, despesa_dados: DespesaCreate) -> Optional[DespesaDB]:
 
         novos_dados = despesa_dados.model_dump(exclude_unset=True)
@@ -59,7 +63,8 @@ class DespesaService:
 
         return despesa_atualizada
     
-    def deletar_despesa(self, despesa: DespesaDB) -> None:
+    def deletar_despesa(self, id: int) -> None:
+        despesa = self.repository.buscar_por_id(id)
         if despesa:
             self.repository.deletar_despesa(despesa)
 
